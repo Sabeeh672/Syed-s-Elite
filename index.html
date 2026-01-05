@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syed's Motors</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <style>
+        /* Custom Variables */
+        :root {
+            --primary-color: #ff4444;
+            --secondary-color: #00d4ff;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --dark-card: #1a1a1a;
+        }
+        
+        /* Override Bootstrap colors */
+        .bg-dark-custom {
+            background-color: var(--dark-bg) !important;
+        }
+        
+        .bg-darker-custom {
+            background-color: var(--darker-bg) !important;
+        }
+        
+        .bg-card-custom {
+            background-color: var(--dark-card) !important;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+            border: none !important;
+            color: white !important;
+        }
+        
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 68, 68, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        /* Custom styles that Bootstrap doesn't cover */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(45deg, rgba(255, 68, 68, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
+        }
+        
+        .car-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 68, 68, 0.2);
+            border-color: var(--primary-color);
+        }
+        
+        .car-image-container {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .car-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .car-card:hover .car-image {
+            transform: scale(1.1);
+        }
+        
+        .car-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .footer-wave {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23000000' fill-opacity='1' d='M0,224L60,213.3C120,203,240,181,360,181.3C480,181,600,203,720,202.7C840,203,960,181,1080,170.7C1200,160,1320,160,1380,160L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+        }
+        .rounded-circle{
+            height: 50px;
+            width: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color :var(--primary-color);
+            border: none;
+            color: #050505;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body class="bg-dark-custom text-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-darker-custom fixed-top py-3" style="border-bottom: 1px solid rgba(255, 68, 68, 0.2);">
+        <div class="container">
+            <a class="navbar-brand fs-2 fw-bold text-gradient" href="#">
+                <i class="fas fa-bolt me-2"></i>SYED's MOTORS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">
+                            <i class="fas fa-home me-1"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inventory">
+                            <i class="fas fa-car me-1"></i> Inventory
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">
+                            <i class="fas fa-phone me-1"></i> Contact
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button class="btn btn-gradient px-4" onclick="showBookingModal()">
+                            <i class="fas fa-calendar-alt me-2"></i> Book Test Drive
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section d-flex align-items-center bg-darker-custom position-relative">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <p class="text-uppercase text-info mb-3 letter-spacing-3">Premium Automotive Excellence</p>
+                    <h1 class="display-2 fw-bold mb-4 text-gradient">Drive Your Dreams</h1>
+                    <p class="lead mb-5 opacity-75">
+                        Experience unparalleled luxury, performance, and innovation with the world's finest automobiles. 
+                        Your journey to automotive perfection starts here.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 justify-content-center">
+                        <button class="btn btn-gradient px-5 py-3" onclick="scrollToInventory()">
+                            Explore Collection <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                        <button class="btn btn-outline-light px-5 py-3" onclick="showVideoModal()">
+                            <i class="fas fa-play-circle me-2"></i> Watch Video
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5 bg-gradient bg-dark">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="text-center p-4">
+                        <i class="fas fa-car fa-3x text-gradient mb-3"></i>
+                        <h2 class="display-4 fw-bold text-gradient mb-2">850+</h2>
+                        <p class="text-uppercase text-muted">Premium Vehicles</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="text-center p-4">
+                        <i class="fas fa-users fa-3x text-gradient mb-3"></i>
+                        <h2 class="display-4 fw-bold text-gradient mb-2">9990+</h2>
+                        <p class="text-uppercase text-muted">Satisfied Clients</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="text-center p-4">
+                        <i class="fas fa-trophy fa-3x text-gradient mb-3"></i>
+                        <h2 class="display-4 fw-bold text-gradient mb-2">95+</h2>
+                        <p class="text-uppercase text-muted">Luxury Brands</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="text-center p-4">
+                        <i class="fas fa-award fa-3x text-gradient mb-3"></i>
+                        <h2 class="display-4 fw-bold text-gradient mb-2">18+</h2>
+                        <p class="text-uppercase text-muted">Years of Excellence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inventory Section -->
+    <section id="inventory" class="py-5 bg-dark-custom">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-danger bg-opacity-25 text-danger px-4 py-2 mb-3">Our Collection</span>
+                <h2 class="display-4 fw-bold mb-3 text-gradient">Exquisite Automobiles</h2>
+                <p class="text-muted lead mb-0">
+                    Discover our handpicked selection of the world's most desirable and exclusive vehicles
+                </p>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="d-flex flex-wrap gap-2 justify-content-center mb-5">
+                <button class="btn btn-outline-light active" onclick="showAllCars()">
+                    <i class="fas fa-th-large me-2"></i> All Vehicles
+                </button>
+                <button class="btn btn-outline-light" onclick="filterCars('luxury')">
+                    <i class="fas fa-crown me-2"></i> Luxury
+                </button>
+                <button class="btn btn-outline-light" onclick="filterCars('sports')">
+                    <i class="fas fa-tachometer-alt me-2"></i> Sports
+                </button>
+                <button class="btn btn-outline-light" onclick="filterCars('suv')">
+                    <i class="fas fa-truck me-2"></i> SUV
+                </button>
+                <button class="btn btn-outline-light" onclick="filterCars('electric')">
+                    <i class="fas fa-charging-station me-2"></i> Electric
+                </button>
+            </div>
+            
+            <!-- Cars Grid -->
+            <div class="row g-4" id="carsGrid">
+                <!-- Cars will be loaded here -->
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-outline-light px-5" onclick="loadMoreCars()">
+                    <i class="fas fa-plus me-2"></i> Load More Vehicles
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-darker-custom">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-danger bg-opacity-25 text-danger px-4 py-2 mb-3">Get In Touch</span>
+                <h2 class="display-4 fw-bold mb-3 text-gradient">Contact Our Experts</h2>
+                <p class="text-muted lead mb-0">
+                    Let our dedicated team help you find the perfect vehicle for your needs
+                </p>
+            </div>
+            
+            <!-- Contact Info Cards -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-3">
+                    <div class="bg-card-custom p-4 rounded-3 text-center h-100 border border-secondary border-opacity-25">
+                        <i class="fas fa-phone-alt fa-3x text-gradient mb-3"></i>
+                        <h4 class="mb-3">Call Us</h4>
+                        <p class="mb-1">+92 3311491499</p>
+                        <p class="text-muted small">Mon-Sat: 9AM-8PM</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="bg-card-custom p-4 rounded-3 text-center h-100 border border-secondary border-opacity-25">
+                        <i class="fas fa-envelope fa-3x text-gradient mb-3"></i>
+                        <h4 class="mb-3">Email Us</h4>
+                        <p class="mb-1">ssabeeh699@gmail.com</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="bg-card-custom p-4 rounded-3 text-center h-100 border border-secondary border-opacity-25">
+                        <i class="fas fa-map-marker-alt fa-3x text-gradient mb-3"></i>
+                        <h4 class="mb-3">Visit Showroom</h4>
+                        <p class="mb-1">UOH road</p>
+                        <p class="text-muted small">Near WFGS opposite Railway track</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="bg-card-custom p-4 rounded-3 text-center h-100 border border-secondary border-opacity-25">
+                        <i class="fas fa-clock fa-3x text-gradient mb-3"></i>
+                        <h4 class="mb-3">Business Hours</h4>
+                        <p class="mb-1">Mon-Fri: 9AM-7PM</p>
+                        <p class="text-muted small">Saturday: 10AM-6PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-light pt-5 pb-4 position-relative">
+        <div class="footer-wave"></div>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="fs-2 fw-bold text-gradient mb-3">
+                        <i class="fas fa-bolt me-2"></i>Syed's MOTORS
+                    </h3>
+                    
+                    <div class="d-flex gap-3">
+                        <a href="#" class="btn btn-outline-light rounded-circle p-2">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light rounded-circle p-2">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light rounded-circle p-2">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home" class="text-light text-decoration-none"><i class="fas fa-chevron-right me-2"></i>Home</a></li>
+                        <li class="mb-2"><a href="#inventory" class="text-light text-decoration-none"><i class="fas fa-chevron-right me-2"></i>Inventory</a></li>
+                        <li class="mb-2"><a href="#contact" class="text-light text-decoration-none"><i class="fas fa-chevron-right me-2"></i>Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">Categories</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" onclick="filterCars('luxury'); return false;" class="text-light text-decoration-none"><i class="fas fa-chevron-right me-2"></i>Luxury Cars</a></li>
+                        <li class="mb-2"><a href="#" onclick="filterCars('sports'); return false;" class="text-light text-decoration-none"><i class="fas fa-chevron-right me-2"></i>Sports Cars</a></li>
+                        <li class="mb-2"><a href="#" onclick="filterCars('suv'); return false;" class="text-light text-decoration-none"><i class="fas fa-chevron-right me-2"></i>SUVs</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <a href="tel:+923311491499" class="text-light text-decoration-none">
+                                <i class="fas fa-phone me-2"></i> +92 3311491499
+                            </a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="mailto:ssabeeh699@gmail.com" class="text-light text-decoration-none">
+                                <i class="fas fa-envelope me-2"></i> ssabeeh699@gmail.com
+                            </a>
+                        </li>
+                        <li class="text-light">
+                            <i class="fas fa-clock me-2"></i> Mon-Sat: 9AM-8PM
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 mt-4 border-top border-secondary border-opacity-25">
+                <p class="mb-0 text-muted">&copy; 2025 Syed's Motors. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-card-custom text-light border border-secondary border-opacity-25">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title text-gradient">Book a Test Drive</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookingForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control bg-dark border-secondary text-light" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control bg-dark border-secondary text-light" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Car</label>
+                            <select class="form-select bg-dark border-secondary text-light">
+                                <option>BMW M5</option>
+                                <option>Porsche 911</option>
+                                <option>Tesla Model S</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-secondary border-opacity-25">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-gradient" onclick="submitBooking()">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Car data
+        const cars = [
+            {id:1,name:'BMW M5 Sedan',price:'$185,000',type:'luxury',year:2024,fuel:'Premium Petrol',image:'BMW M5.jpg',badge:'New'},
+            {id:2,name:'Porsche 911 Turbo S',price:'$245,000',type:'sports',year:2024,fuel:'Premium Petrol',image:'Porshe 911 turbo.jpg',badge:'Hot Deal'},
+            {id:3,name:'Tesla Model S Plaid',price:'$135,990',type:'electric',year:2024,fuel:'Electric',image:'Tesla modelS.jpg',badge:'Eco'},
+            {id:4,name:'Range Rover Vogue',price:'$165,000',type:'suv',year:2024,fuel:'Premium Petrol',image:'Range Rover.jpg',badge:'Popular'},
+            {id:5,name:'BMW M4 Competition',price:'$155,000',type:'luxury',year:2024,fuel:'Premium Petrol',image:'BMW M4 Compitition.png',badge:'Limited'},
+            {id:6,name:'Lamborghini Huracan',price:'$295,000',type:'sports',year:2024,fuel:'Premium Petrol',image:'Cheverlot Camero.jpg',badge:'Exotic'},
+            {id:7,name:'Audi e-tron GT',price:'$145,000',type:'electric',year:2024,fuel:'Electric',image:'Audi RS6.jpg',badge:'Green'},
+            {id:8,name:'Range Rover Autobiography',price:'$265,000',type:'suv',year:2024,fuel:'Premium Petrol',image:'OIP.webp',badge:'Premium'},
+            {id:9,name:'Audi RS7 Sportback',price:'$275,000',type:'luxury',year:2024,fuel:'Premium Petrol',image:'Audi Rs7 sport.jpg',badge:'Exclusive'},
+            {id:10,name:'Lamborghini Aventador',price:'$350,000',type:'sports',year:2024,fuel:'Premium Petrol',image:'Lamborgini Aventador.jpg',badge:'Performance'},
+            {id:11,name:'Porsche Cayenne Turbo GT',price:'$195,000',type:'suv',year:2024,fuel:'Premium Petrol',image:'PorscheCayenne.jpg',badge:'Sporty'},
+            {id:12,name:'Lucid Air Sapphire',price:'$289,000',type:'electric',year:2024,fuel:'Electric',image:'Lucid Air Saphire.jpg',badge:'Innovative'}
+        ];
+
+        // Show all cars initially
+        function showAllCars() {
+            displayCars(cars);
+            updateActiveButton('all');
+        }
+
+        // Filter cars by type
+        function filterCars(type) {
+            const filtered = cars.filter(car => car.type === type);
+            displayCars(filtered);
+            updateActiveButton(type);
+        }
+
+        // Update active filter button
+        function updateActiveButton(type) {
+            document.querySelectorAll('#inventory .btn-outline-light').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Display cars in grid
+        function displayCars(carsToShow) {
+            const grid = document.getElementById('carsGrid');
+            grid.innerHTML = '';
+            
+            carsToShow.forEach(car => {
+                grid.innerHTML += `
+                    <div class="col-lg-4 col-md-6">
+                        <div class="car-card bg-card-custom rounded-3 overflow-hidden h-100">
+                            <div class="car-image-container position-relative">
+                                <img src="${car.image}" alt="${car.name}" class="car-image">
+                                <div class="position-absolute top-0 end-0 m-3">
+                                    <span class="car-badge">${car.badge}</span>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="h4 fw-bold mb-2">${car.name}</h3>
+                                <h4 class="h3 fw-bold text-danger mb-3">${car.price}</h4>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <div class="text-muted small">Year</div>
+                                        <div class="fw-medium">${car.year}</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="text-muted small">Fuel</div>
+                                        <div class="fw-medium">${car.fuel}</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-gradient w-100 mt-2" onclick="showBookingModal('${car.name}')">
+                                    <i class="fas fa-calendar-alt me-2"></i> Book Test Drive
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Simple functions
+        function scrollToInventory() {
+            document.getElementById('inventory').scrollIntoView({behavior: 'smooth'});
+        }
+
+        function showBookingModal(carName = '') {
+            const modal = new bootstrap.Modal(document.getElementById('bookingModal'));
+            if (carName) {
+                document.querySelector('#bookingModal select').value = carName;
+            }
+            modal.show();
+        }
+
+        function submitBooking() {
+            alert('Test drive booked! We will call you soon.');
+            bootstrap.Modal.getInstance(document.getElementById('bookingModal')).hide();
+        }
+
+        function showVideoModal() {
+            alert('Video would play here. For now, check our YouTube channel!');
+        }
+
+        function loadMoreCars() {
+            alert('More cars would load here. This is a demo.');
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            showAllCars();
+            
+            // Smooth scroll for links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({behavior: 'smooth'});
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
